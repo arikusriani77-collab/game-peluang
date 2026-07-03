@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPI Trigonometri Sudut Istimewa</title>
+    <style>
+        /* === CUSTOM CSS (OFFLINE READY) === */
+        :root {
+            --bg-dark: #022c22; /* Fallback Hijau Gelap */
+            --bg-container: rgba(11, 22, 18, 0.45); /* Seimbang: latar tetap terlihat, tulisan tetap jelas */
+            --bg-card: rgba(20, 30, 26, 0.6);
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.4);
+            --emerald: #10b981;
+            --pink: #ec4899;
+            --cyan: #06b6d4;
+            --amber: #f59e0b;
+            --rose: #f43f5e;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --border-color: rgba(16, 185, 129, 0.25); /* Border bernuansa hijau */
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-dark);
+            /* Membaca gambar berformat JPEG dari folder aset */
+            background-image: url('aset/background.jpeg'), radial-gradient(circle at center, #064e3b 0%, #021a12 100%);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: var(--text-primary);
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        .game-container {
+            aspect-ratio: 16 / 9;
+            width: 100%;
+            max-width: 1100px;
+            background-color: var(--bg-container);
+            /* Efek blur kaca premium agar latar belakang luar tembus secara samar dan estetik */
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 2px solid var(--border-color);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
+        }
+
+        /* === HEADER NAVIGATION === */
+        header {
+            z-index: 100;
+            padding: 10px 20px;
+            background: rgba(11, 22, 18, 0.6);
+            border-bottom: 1.5px solid var(--border-color);
+            display: none; /* Hanya muncul setelah mengisi identitas */
+            justify-content: space-between;
+            align-items: center;
+            height: 52px;
+        }
+
+        .nav-group { display: flex; gap: 8px; align-items: center; }
+        
+        /* Tombol Menu Berwarna-Warni */
+        .nav-btn {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-secondary);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 11px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.25s ease;
+        }
+
+        /* Warna Individu Hover & Active */
+        #nav-btn-beranda:hover, #nav-btn-beranda.active {
+            background: rgba(99, 102, 241, 0.15);
+            color: #a5b4fc;
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(99, 102, 241, 0.2);
+        }
+        #nav-btn-materi:hover, #nav-btn-materi.active {
+            background: rgba(16, 185, 129, 0.15);
+            color: #a7f3d0;
+            border-color: var(--emerald);
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+        }
+        #nav-btn-video:hover, #nav-btn-video.active {
+            background: rgba(236, 72, 153, 0.15);
+            color: #fbcfe8;
+            border-color: var(--pink);
+            box-shadow: 0 0 10px rgba(236, 72, 153, 0.2);
+        }
+        #nav-btn-lab:hover, #nav-btn-lab.active {
+            background: rgba(6, 182, 212, 0.15);
+            color: #a5f3fc;
+            border-color: var(--cyan);
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.2);
+        }
+        #nav-btn-game:hover, #nav-btn-game.active {
+            background: rgba(245, 158, 11, 0.15);
+            color: #fde68a;
+            border-color: var(--amber);
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.2);
+        }
+        #nav-btn-kuis:hover, #nav-btn-kuis.active {
+            background: rgba(244, 63, 94, 0.15);
+            color: #fecdd3;
+            border-color: var(--rose);
+            box-shadow: 0 0 10px rgba(244, 63, 94, 0.2);
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 4px;
+            transition: all 0.2s;
+        }
+        .icon-btn:hover {
+            color: var(--text-primary);
+            transform: scale(1.05);
+        }
+
+        .icon-btn-text {
+            font-weight: 800;
+            font-size: 13px;
+            margin-left: 4px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 50%;
+            width: 26px;
+            height: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .icon-btn-text:hover {
+            color: var(--text-primary);
+            border-color: var(--emerald);
+            background-color: rgba(16, 185, 129, 0.1);
+        }
+
+        /* === SLIDES SYSTEM === */
+        main {
+            flex: 1;
+            position: relative;
+            background-color: transparent;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            padding: 24px 40px;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.5s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center; /* Memastikan konten berada pas di tengah */
+            height: 100%;
+        }
+
+        .slide.active { opacity: 1; pointer-events: auto; }
+
+        /* === LANDING PAGE === */
+        .landing-content { text-align: center; }
+        .landing-content h1 { font-size: 38px; margin-bottom: 10px; color: #818cf8; text-shadow: 0 0 20px var(--primary-glow); font-weight: 800; line-height: 1.2; }
+        .btn-start {
+            margin-top: 20px;
+            padding: 12px 36px;
+            font-size: 15px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 16px var(--primary-glow);
+            transition: 0.2s;
+            font-weight: 700;
+        }
+        .btn-start:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px var(--primary-glow);
+        }
+
+        /* === IDENTITY FORM === */
+        .card-form {
+            max-width: 400px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            padding: 24px 30px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 16px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: white;
+            outline: none;
+        }
+        input:focus {
+            border-color: var(--primary);
+        }
+
+        /* === BERANDA SLIDE === */
+        .beranda-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            height: calc(100% - 60px);
+            align-items: stretch;
+        }
+        .beranda-card {
+            background: rgba(20, 35, 30, 0.45); /* Ditingkatkan transparansinya */
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .beranda-card h3 {
+            color: #818cf8;
+            font-size: 15px;
+            border-bottom: 1.5px solid var(--border-color);
+            padding-bottom: 6px;
+            font-weight: 700;
+        }
+        .beranda-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+        .beranda-list li {
+            position: relative;
+            padding-left: 18px;
+        }
+        .beranda-list li::before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+        }
+
+        /* === CONTENT LAYOUTS === */
+        .layout-2col { display: grid; grid-template-columns: 1fr 1.1fr; gap: 30px; align-items: center; height: calc(100% - 50px); }
+        .img-box {
+            background: #ffffff;
+            padding: 12px;
+            border-radius: 16px;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            border: 2px solid var(--border-color);
+        }
+        .img-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        
+        .materi-text h2 { color: #818cf8; margin-bottom: 8px; font-size: 18px; font-weight: 700; }
+        .materi-text p { line-height: 1.5; font-size: 12.5px; margin-bottom: 10px; color: #cbd5e1; }
+
+        /* === MATERI INTERNAL PAGES & PAGINATION === */
+        .materi-page-container {
+            display: none;
+            height: 100%;
+        }
+        .materi-page-container.active {
+            display: block;
+        }
+
+        .materi-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .page-indicator {
+            font-size: 11px;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .materi-nav-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-size: 11px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .materi-nav-btn:hover {
+            opacity: 0.9;
+        }
+        .materi-nav-btn.secondary {
+            background: #334155;
+            color: var(--text-primary);
+        }
+
+        /* === OFFLINE MATHEMATICS FORMULA STYLING (NO STRING) === */
+        .math {
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+            font-style: italic;
+            display: inline-flex;
+            align-items: center;
+            vertical-align: middle;
+            color: #f1f5f9;
+        }
+        .fraction {
+            display: inline-flex;
+            flex-direction: column;
+            vertical-align: middle;
+            text-align: center;
+            font-size: 0.85em;
+            padding: 0 4px;
+            line-height: 1.1;
+        }
+        .numerator {
+            border-bottom: 1.5px solid var(--text-primary);
+            padding-bottom: 1px;
+        }
+        .denominator {
+            padding-top: 1.5px;
+        }
+        .sqrt {
+            display: inline-flex;
+            align-items: center;
+            position: relative;
+            padding-left: 2px;
+        }
+        .sqrt::before {
+            content: "√";
+            font-weight: bold;
+            font-style: normal;
+            font-size: 1.1em;
+            margin-right: -1px;
+        }
+        .sqrt-val {
+            border-top: 1.5px solid var(--text-primary);
+            padding-top: 1px;
+            line-height: 0.9;
+            font-size: 0.9em;
+        }
+
+        /* === TABLE STYLING === */
+        table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 8px; }
+        th, td { border: 1px solid rgba(255,255,255,0.1); padding: 5px; text-align: center; }
+        th { background: rgba(16, 185, 129, 0.3); color: #a7f3d0; border-color: rgba(16, 185, 129, 0.4); }
+        td { background: rgba(15, 23, 42, 0.65); }
+
+        /* === VIDEO PAGE === */
+        .video-wrapper {
+            background: black;
+            border-radius: 15px;
+            overflow: hidden;
+            width: 65%;
+            margin: 0 auto;
+            aspect-ratio: 16/9;
+            border: 2px solid var(--border-color);
+        }
+        video { width: 100%; height: 100%; }
+
+        /* === LAB MAYA === */
+        .lab-box { display: flex; gap: 40px; align-items: center; justify-content: center; height: calc(100% - 20px); }
+        .circle-svg { background: #030712; border-radius: 50%; border: 2px solid #334155; }
+        .lab-info { background: rgba(20, 30, 26, 0.85); padding: 20px; border-radius: 15px; flex: 1; border: 1px solid var(--border-color); }
+
+        /* === KUIS 10 SOAL === */
+        .kuis-layout {
+            max-width: 650px;
+            margin: 0 auto;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .kuis-card {
+            background: rgba(20, 30, 26, 0.8);
+            padding: 16px 20px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+        }
+        .kuis-question {
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+        .kuis-options {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .option-btn {
+            background: #121d1a;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: var(--text-primary);
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 11.5px;
+            transition: 0.2s;
+        }
+        .option-btn:hover {
+            background: #1c322d;
+            border-color: var(--emerald);
+        }
+        .option-btn.selected {
+            background: var(--emerald);
+            border-color: #34d399;
+            font-weight: bold;
+        }
+
+        /* === GAME BOARD FLIP CARD IN TABLE CELLS === */
+        .table-card-cell {
+            padding: 3px !important;
+            height: 48px;
+            background: rgba(15, 23, 42, 0.4) !important;
+        }
+        .table-flip-card {
+            perspective: 1000px;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        .table-flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .table-flip-card.flipped .table-flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .table-flip-card-front, .table-flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+        .table-flip-card-front {
+            background-color: #1e293b;
+            color: var(--text-primary);
+            transform: rotateY(180deg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .table-flip-card-back {
+            background: linear-gradient(135deg, var(--emerald), #047857);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            font-size: 13px;
+        }
+        .table-flip-card.matched .table-flip-card-front {
+            background-color: rgba(16, 185, 129, 0.25);
+            border-color: var(--emerald);
+            color: #34d399;
+        }
+        .table-flip-card.wrong-flash .table-flip-card-front {
+            background-color: rgba(244, 63, 94, 0.25);
+            border-color: var(--rose);
+            color: #fca5a5;
+        }
+
+        /* === MODALS === */
+        .modal {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: var(--bg-container);
+            backdrop-filter: blur(8px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid var(--border-color);
+            max-width: 400px;
+            text-align: center;
+            max-height: 85%;
+            overflow-y: auto;
+        }
+
+        /* === ATRIBUSI MODAL DESIGN (SINGLE SCREEN GRID) === */
+        .atribusi-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            text-align: left;
+            margin: 15px 0;
+        }
+        .atribusi-item {
+            font-size: 11px;
+            line-height: 1.35;
+            color: var(--text-secondary);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 6px;
+        }
+
+        /* === FOOTER === */
+        footer {
+            padding: 8px 20px;
+            font-size: 9.5px;
+            color: var(--text-secondary);
+            display: none; /* Sembunyikan secara bawaan di halaman awal */
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1.5px solid var(--border-color);
+            background: rgba(11, 22, 18, 0.6);
+            height: 48px;
+        }
+
+        .footer-left {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            font-weight: 500;
+        }
+
+        .footer-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        /* Kontrol Volume */
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background-color: rgba(30, 41, 59, 0.8);
+            padding: 4px 8px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+            height: 28px; /* Lebih ramping */
+        }
+
+        .volume-slider {
+            width: 70px;
+            height: 3px; /* Kurangi tinggi slider */
+            background: #475569;
+            border-radius: 2px;
+            outline: none;
+            cursor: pointer;
+            -webkit-appearance: none;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--emerald);
+            cursor: pointer;
+        }
+
+        .btn-exit {
+            background-color: var(--rose);
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn-exit:hover {
+            background-color: #e11d48;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <!-- HEADER (NAVIGASI) -->
+        <header id="mainHeader">
+            <div class="nav-group">
+                <button id="nav-btn-beranda" onclick="pindahSlide('slideBeranda')" class="nav-btn">Beranda</button>
+                <button id="nav-btn-materi" onclick="pindahSlide('slideMateri')" class="nav-btn">Materi</button>
+                <button id="nav-btn-video" onclick="pindahSlide('slideVideo')" class="nav-btn">Video</button>
+                <button id="nav-btn-lab" onclick="pindahSlide('slideLab')" class="nav-btn">Lab Maya</button>
+                <button id="nav-btn-game" onclick="pindahSlide('slideGame')" class="nav-btn">Game Memory</button>
+                <button id="nav-btn-kuis" onclick="pindahSlide('slideKuis')" class="nav-btn">Kuis</button>
+            </div>
+            <div class="nav-group">
+                <!-- Tombol i (Informasi Mata Pelajaran, Kurikulum, Unit, Subunit) -->
+                <button onclick="toggleModal('modalInfo')" class="icon-btn" title="Informasi Mata Pelajaran">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                </button>
+                <!-- Tombol Bintang (Pengembang) -->
+                <button onclick="toggleModal('modalDev')" class="icon-btn" title="Pengembang">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="#fbbf24" stroke="#fbbf24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </button>
+                <!-- Tombol A (Atribusi Media) -->
+                <button onclick="toggleModal('modalAtribusi')" class="icon-btn" title="Atribusi Media" style="color: var(--cyan); font-weight: 800; font-size: 13px; border: 1.5px solid var(--border-color); border-radius: 50%; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; margin-left: 4px;">
+                    A
+                </button>
+            </div>
+        </header>
+
+        <!-- AREA UTAMA SLIDE -->
+        <main>
+            <!-- SLIDE 1: HALAMAN AWAL -->
+            <section id="slideAwal" class="slide active">
+                <div class="landing-content">
+                    <p style="letter-spacing: 3px; color: var(--text-secondary); font-size: 11px;">MATEMATIKA FASE E</p>
+                    <h1 style="font-size: 38px;">TRIGONOMETRI<br>SUDUT ISTIMEWA</h1>
+                    <button class="btn-start" onclick="initAppStart()">Mulai Belajar</button>
+                </div>
+            </section>
+
+            <!-- SLIDE 2: IDENTITAS (TANPA MENU NAVIGASI DI ATAS) -->
+            <section id="slideIdentitas" class="slide">
+                <div class="card-form">
+                    <h2 style="text-align: center; margin-bottom: 15px; color: #818cf8; font-size: 20px;">Identitas Siswa</h2>
+                    <label style="font-size: 12px; color: var(--text-secondary);">Nama Lengkap:</label>
+                    <input type="text" id="inputNama" placeholder="Masukkan nama..." autocomplete="off">
+                    <label style="font-size: 12px; color: var(--text-secondary);">Kelas:</label>
+                    <input type="text" id="inputKelas" placeholder="Contoh: X-A" autocomplete="off">
+                    <button class="btn-start" style="width: 100%; margin-top: 10px;" onclick="simpanIdentitas()">Simpan & Lanjutkan</button>
+                </div>
+            </section>
+
+            <!-- SLIDE 3: BERANDA (TUJUAN & PETUNJUK) -->
+            <section id="slideBeranda" class="slide">
+                <div class="beranda-layout">
+                    <div class="beranda-card">
+                        <h3>Tujuan Pembelajaran</h3>
+                        <ul class="beranda-list">
+                            <li>Mengidentifikasi nilai perbandingan trigonometri sinus, kosinus, dan tangen pada sudut istimewa (<span class="math">0°</span>, <span class="math">30°</span>, <span class="math">45°</span>, <span class="math">60°</span>, dan <span class="math">90°</span>).</li>
+                            <li>Memahami pembuktian geometri nilai rasionya secara logis.</li>
+                            <li>Menguji nalar spasial menggunakan visualisasi lingkaran satuan (Lab Maya).</li>
+                        </ul>
+                    </div>
+                    <div class="beranda-card">
+                        <h3>Petunjuk Penggunaan MPI</h3>
+                        <ul class="beranda-list">
+                            <li>Gunakan menu navigasi di atas untuk berpindah antar-modul secara bebas.</li>
+                            <li>Pelajari <b>Materi</b> (4 Halaman) secara berurutan, lalu tonton <b>Video</b> penjelasannya.</li>
+                            <li>Gunakan <b>Lab Maya</b> untuk bereksperimen dengan koordinat titik sudut.</li>
+                            <li>Uji pemahaman Anda pada modul <b>Game Memory</b> dan evaluasi akhir di halaman <b>Kuis</b>.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="materi-footer" style="margin-top: 15px;">
+                    <div></div>
+                    <button onclick="pindahSlide('slideMateri')" class="materi-nav-btn">Mulai Membaca Materi</button>
+                </div>
+            </section>
+
+            <!-- SLIDE 4: MATERI (MODULAR PAGINATION) -->
+            <section id="slideMateri" class="slide">
+
+                <div style="display: flex; justify-content: flex-start; margin-bottom: 6px;">
+                    <button onclick="pindahSlide('slideBeranda')" class="nav-btn" style="font-size: 10px;">&larr; Beranda</button>
+                </div>
+
+                <!-- HALAMAN 1: KONSEP DASAR -->
+                <div id="materiPage1" class="materi-page-container active">
+                    <div class="layout-2col">
+                        <div class="img-box"><img src="aset/konsep_dasar.jpg" alt="[Gambar Segitiga Siku-siku ABC]"></div>
+                        <div class="materi-text">
+                            <h2>1. Concept Dasar Segitiga Siku-siku</h2>
+                            <p>Perhatikan gambar segitiga siku-siku di samping! Berdasarkan posisi sudut <span class="math">\theta</span>, perbandingan sisi dirumuskan secara geometris:</p>
+                            <p>• <span class="math">\sin \theta</span> = <span class="math"><span class="fraction"><span class="numerator">depan</span><span class="denominator">miring</span></span> = <span class="fraction"><span class="numerator">a</span><span class="denominator">c</span></span></span></p>
+                            <p>• <span class="math">\cos \theta</span> = <span class="math"><span class="fraction"><span class="numerator">samping</span><span class="denominator">miring</span></span> = <span class="fraction"><span class="numerator">b</span><span class="denominator">c</span></span></span></p>
+                            <p>• <span class="math">\tan \theta</span> = <span class="math"><span class="fraction"><span class="numerator">depan</span><span class="denominator">samping</span></span> = <span class="fraction"><span class="numerator">a</span><span class="denominator">b</span></span></span></p>
+                            <p style="font-size: 11.5px; color: var(--text-secondary); margin-top: 10px;">Aturan baku ini adalah pondasi utama untuk memetakan seluruh nilai rasio pada sudut istimewa di kuadran I.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HALAMAN 2: 0° DAN 90° -->
+                <div id="materiPage2" class="materi-page-container">
+                    <div class="layout-2col">
+                        <div class="img-box"><img src="aset/sudut_0_90.jpg" alt="[Gambar Lingkaran Satuan 0 dan 90 derajat]"></div>
+                        <div class="materi-text">
+                            <h2>2. Sudut Istimewa 0° and 90°</h2>
+                            <p>Perhatikan koordinat lingkaran satuan di samping dengan jari-jari <span class="math">r = 1</span>. Koordinat titik lingkaran <span class="math">(x, y)</span> mewakili nilai <span class="math">(\cos \theta, \sin \theta)</span>.</p>
+                            <p>• <b>Sudut 0° (titik berada pada koordinat <span class="math">(1,0)</span>):</b><br>
+                               <span class="math">\sin 0° = y = 0</span><br>
+                               <span class="math">\cos 0° = x = 1</span><br>
+                               <span class="math">\tan 0° = <span class="fraction"><span class="numerator">y</span><span class="denominator">x</span></span> = <span class="fraction"><span class="numerator">0</span><span class="denominator">1</span></span> = 0</span>
+                            </p>
+                            <p>• <b>Sudut 90° (titik berada pada koordinat <span class="math">(0,1)</span>):</b><br>
+                               <span class="math">\sin 90° = y = 1</span><br>
+                               <span class="math">\cos 90° = x = 0</span><br>
+                               <span class="math">\tan 90° = <span class="fraction"><span class="numerator">y</span><span class="denominator">x</span></span> = <span class="fraction"><span class="numerator">1</span><span class="denominator">0</span></span> = \infty</span> (Tak Terdefinisi)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HALAMAN 3: 30° DAN 60° -->
+                <div id="materiPage3" class="materi-page-container">
+                    <div class="layout-2col">
+                        <div class="img-box"><img src="aset/sudut_30_60.jpg" alt="[Gambar Segitiga Sama Sisi Sudut 30 dan 60 derajat]"></div>
+                        <div class="materi-text">
+                            <h2>3. Sudut Istimewa 30° dan 60°</h2>
+                            <p>Perhatikan visualisasi segitiga di samping! Belahan segitiga sama sisi memberikan rasio sisi miring = <span class="math">2</span>, depan 30° = <span class="math">1</span>, dan samping = <span class="math"><span class="sqrt"><span class="sqrt-val">3</span></span></span>.</p>
+                            <p>• <b>Sudut 30°:</b><br>
+                               <span class="math">\sin 30° = <span class="fraction"><span class="numerator">1</span><span class="denominator">2</span></span></span> | 
+                               <span class="math">\cos 30° = <span class="fraction"><span class="numerator">1</span><span class="denominator">2</span></span><span class="sqrt"><span class="sqrt-val">3</span></span></span> | 
+                               <span class="math">\tan 30° = <span class="fraction"><span class="numerator">1</span><span class="denominator">3</span></span><span class="sqrt"><span class="sqrt-val">3</span></span></span>
+                            </p>
+                            <p>• <b>Sudut 60°:</b><br>
+                               <span class="math">\sin 60° = <span class="fraction"><span class="numerator">1</span><span class="denominator">2</span></span><span class="sqrt"><span class="sqrt-val">3</span></span></span> | 
+                               <span class="math">\cos 60° = <span class="fraction"><span class="numerator">1</span><span class="denominator">2</span></span></span> | 
+                               <span class="math">\tan 60° = <span class="sqrt"><span class="sqrt-val">3</span></span></span>
+                            </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HALAMAN 4: 45° -->
+            <div id="materiPage4" class="materi-page-container">
+                <div class="layout-2col">
+                    <div class="img-box"><img src="aset/sudut_45.jpg" alt="[Gambar Persegi Sudut 45 derajat]"></div>
+                    <div class="materi-text">
+                        <h2>4. Sudut Istimewa 45°</h2>
+                        <p>Perhatikan gambar persegi bersisi <span class="math">1</span> di samping yang dibagi secara diagonal. Hasil pembelahan melahirkan sisi depan = <span class="math">1</span>, samping = <span class="math">1</span>, dan sisi miring = <span class="math"><span class="sqrt"><span class="sqrt-val">2</span></span></span>.</p>
+                        <p>Rasio nilai trigonometrinya dirumuskan sebagai berikut:</p>
+                        <p>• <span class="math">\sin 45° = <span class="fraction"><span class="numerator">1</span><span class="denominator"><span class="sqrt"><span class="sqrt-val">2</span></span></span></span> = <span class="fraction"><span class="numerator">1</span><span class="denominator">2</span></span><span class="sqrt"><span class="sqrt-val">2</span></span></span></p>
+                        <p>• <span class="math">\cos 45° = <span class="fraction"><span class="numerator">1</span><span class="denominator"><span class="sqrt"><span class="sqrt-val">2</span></span></span></span> = <span class="fraction"><span class="numerator">1</span><span class="denominator">2</span></span><span class="sqrt"><span class="sqrt-val">2</span></span></span></p>
+                        <p>• <span class="math">\tan 45° = <span class="fraction"><span class="numerator">1</span><span class="denominator">1</span></span> = 1</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGINATION CONTROLLER (DI LETAKKAN DI BAWAH SLIDE) -->
+            <div class="materi-footer" id="materiFooter">
+                <button onclick="prevMateriPage()" id="btnMateriPrev" class="materi-nav-btn secondary">Sebelumnya</button>
+                <span class="page-indicator" id="materiPageIndicator">Halaman 1 dari 4</span>
+                <button onclick="nextMateriPage()" id="btnMateriNext" class="materi-nav-btn">Berikutnya</button>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: VIDEO PEMBELAJARAN (TERPISAH) -->
+        <section id="slideVideo" class="slide">
+            <h2 style="text-align: center; margin-bottom: 12px; color: var(--pink); font-size: 18px;">Video Penjelasan Trigonometri</h2>
+            <div class="video-wrapper">
+                <video id="vidPlayer" controls>
+                    <source src="aset/video.mp4" type="video/mp4">
+                    Browser Anda tidak mendukung pemutar video lokal.
+                </video>
+            </div>
+            <div class="materi-footer" style="margin-top: 14px;">
+                <button onclick="pindahSlide('slideMateri')" class="materi-nav-btn secondary">&larr; Sebelumnya: Materi</button>
+                <button onclick="pindahSlide('slideLab')" class="materi-nav-btn">Berikutnya: Lab Maya &rarr;</button>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: LAB MAYA -->
+        <section id="slideLab" class="slide">
+            <div class="lab-box">
+                <svg class="circle-svg" width="220" height="220" viewBox="0 0 200 200">
+                    <circle cx="100" cy="100" r="80" fill="none" stroke="#334155" stroke-width="1"/>
+                    <line x1="20" y1="100" x2="180" y2="100" stroke="#1e293b" />
+                    <line x1="100" y1="20" x2="100" y2="180" stroke="#1e293b" />
+                    <line id="radiusLine" x1="100" y1="100" x2="180" y2="100" stroke="var(--primary)" stroke-width="3" />
+                    <circle id="movingPoint" cx="180" cy="100" r="5" fill="var(--emerald)" />
+                </svg>
+                <div class="lab-info">
+                    <h2>Virtual Lab - Lingkaran Satuan</h2>
+                    <p style="font-size: 11.5px; margin-bottom: 8px;">Atur besar sudut di bawah untuk melacak kedudukan titik koordinat:</p>
+                    <div style="display: flex; gap: 5px; margin: 10px 0;">
+                        <button onclick="updateLab(0)" class="nav-btn" style="background:#1e293b;">0°</button>
+                        <button onclick="updateLab(30)" class="nav-btn">30°</button>
+                        <button onclick="updateLab(45)" class="nav-btn">45°</button>
+                        <button onclick="updateLab(60)" class="nav-btn">60°</button>
+                        <button onclick="updateLab(90)" class="nav-btn">90°</button>
+                    </div>
+                    <div id="labResult" style="font-family: monospace; color: var(--emerald); line-height: 1.5; font-size: 12.5px; margin-top: 10px;">
+                        Sin: 0 | Cos: 1 | Tan: 0
+                    </div>
+                </div>
+            </div>
+            <div class="materi-footer" style="margin-top: 14px;">
+                <button onclick="pindahSlide('slideVideo')" class="materi-nav-btn secondary">&larr; Sebelumnya: Video</button>
+                <button onclick="pindahSlide('slideGame')" class="materi-nav-btn">Berikutnya: Game Memory &rarr;</button>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: GAME MEMORY (SEKARANG INTEGRAL DI DALAM TABEL) -->
+        <section id="slideGame" class="slide">
+            <h2 style="text-align: center; margin-bottom: 8px; font-size: 18px; color: var(--amber);">Game Memory - Kuis Mengingat Tabel</h2>
+            
+            <div style="display: flex; flex-direction: column; gap: 12px; align-items: center; width: 100%; max-width: 850px; margin: 0 auto; height: calc(100% - 30px); justify-content: space-between;">
+                
+                <!-- Target Prompt Area -->
+                <div id="gamePromptContainer" style="background: rgba(20, 30, 26, 0.7); padding: 10px 20px; border-radius: 12px; border: 1px solid var(--border-color); width: 100%; text-align: center;">
+                    <span id="gamePromptText" style="font-size: 12px; color: var(--text-primary); font-weight: 600; line-height: 1.4;">
+                        Pelajari tabel di bawah ini dengan saksama. Jika sudah siap, klik tombol di bawah untuk menyembunyikan nilai dan mulai menguji ingatanmu!
+                    </span>
+                </div>
+
+                <!-- Table Game Board -->
+                <div style="width: 100%;">
+                    <table id="tableGameBoard" style="width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 11px;">
+                        <thead>
+                            <tr>
+                                <th style="width: 16.6%; background: rgba(20, 30, 26, 0.9); color: var(--text-secondary); border: 1px solid rgba(255,255,255,0.1); padding: 6px;">Rasio \ θ</th>
+                                <th style="width: 16.6%; border: 1px solid rgba(255,255,255,0.1); padding: 6px;">0°</th>
+                                <th style="width: 16.6%; border: 1px solid rgba(255,255,255,0.1); padding: 6px;">30°</th>
+                                <th style="width: 16.6%; border: 1px solid rgba(255,255,255,0.1); padding: 6px;">45°</th>
+                                <th style="width: 16.6%; border: 1px solid rgba(255,255,255,0.1); padding: 6px;">60°</th>
+                                <th style="width: 16.6%; border: 1px solid rgba(255,255,255,0.1); padding: 6px;">90°</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Row Sin -->
+                            <tr>
+                                <td style="font-weight: bold; background: rgba(20, 30, 26, 0.9); color: #a5b4fc; text-align: center; border: 1px solid rgba(255,255,255,0.1); padding: 6px;">sin θ</td>
+                                <td class="table-card-cell" style="border: 1px solid rgba(255,255,255,0.1);">
+                                    <div class="table-flip-card flipped" data-row="sin" data-col="0">
+                                        <div class="table-flip-card-inner">
+                                            <div class="table-flip-card-front">0</div>
+                                            <div class="table-flip-card-back">?</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="table-card-cell" style="border: 1px solid rgba(255,255,255,0.1);">
+                                    <div class="table-flip-card flipped" data-row="sin" data-col="30">
+                                        <div class="table-flip-card-inner">
+                                            <div class="table-flip-card-front">
+                                                <span class="math"><span class="fraction"><span class="numerator">1</span><span class="denominator">2</span></span></span>
+                                            </div>
+                                            <div class="table-flip-card-back">?</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="table-card-cell" style="border: 1px solid rgba(255,255,255,0.1);">
+                                    <div class="table-flip-card flipped" data-row="sin" data-col="45">
+                                        <div class="table-flip-card-inner">
+                                            <div class="table-flip-card-front">
+                                                <span class="math"><span class="fraction"><span class="numerator">1</span><span class="denominator">2</span></span><span class="sqrt"><span class="sqrt-val">2</span></span></span>
+                                            </div>
+                                            <div class="table-flip-card-back">?</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="table-card-cell" style="border: 1px solid rgba(255,255,255,0.1);">
+                                    <div class="table-flip-card flipped" data-row="sin" data-col="60">
+                                        <div class="table-flip-card-inner">
+                                            <div class="table-flip-card-front">
+                                                <span class="math"><span class="fraction"><span class="numerator">1</span><span class="denominator">2</span></span><span class="sqrt"><span class="sqrt-val">3</span></span></span>
+                                            </div>
+                                            <div class="table-flip-card-back">?</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="table-card-cell" style="border: 1px solid rgba(255,255,255,0.1);">
+                                    <div class="table-flip-card flipped" data-row="sin" data-col="90">
+                                        <div class="table-flip-card-inner">
+                                            <div class="table-flip-card-front">1</div>
+                                            <div class="table-flip-card-back">?</div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- Row Cos -->
+                            <tr>
+                                <td style="font-weight: bold; background: rgba(20, 30, 26, 0.9); color: #a5b4fc; text-align: center; border: 1px solid rgba(255,255,255,0.1); padding: 6px;">cos θ</td>
+                                <td class="table-card-cell" style="border: 1px solid rgba(255,255,255,0.1);">
+                                    <div class="table-flip-card flipped" data-row="cos" data-col="0">
+                                        <div class="table-flip-card-inner">
+                                            <div class="table-flip-card-front">1</div>
+                                            <div class="table-flip-card-back">?</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="table-card-cell" style="border: 1px solid rgba(255,255,255,0.1);">
+                                    <div class="table-flip-card flipped" data-row="cos" data-col="30">
+                                        <div class="table-flip-card-inner">
+                                            <div class="table-flip-card-front">
+                                                <span class="math"><span class="fraction"><span class="numerator">1</span><span class="denominator">2</span></span><span class="sqrt"><span class="sqrt-val">3</span></span></span>
+                                            </div>
+                                            <div class="table-flip-card-back">?</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="table-card-cell" style="border: 1px solid rgba(255,255,255,0.1);">
+                                    <div class="table-flip-card flipped" data-row="cos" data-col="45">
+                                        <div class="table-flip-card-inner">
+                                            <div class="table-flip-card-front">
+                                                <span class="math"><span class="fraction"><span class="numerator">1</span><span class="denominator">2</span></span><span class="sqrt"><span class="sqrt-val">2</span></span></span>
+                                            </div>
+                                            <div class="table-flip-card-back">?</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="table-card-cell" style="border: 1px solid rgba(255,255,255,0.1);">
+                                    <div class="table-flip-card flipped" data-row="cos" data-col="60">
+                                        <div class="table-flip-card-inner">
+                                            <div class="table-flip-card-front">
+                                                <span class="math"><span class="fraction"><span class="numerator">1</span><span class="denominator">2</span></span></span>
+                                            </div>
+                                            <div class="table-flip-card-back">?</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="table-card-cell" style="border: 1px solid rgba(255,255,255,0.1);">
+                                    <div class="table-flip-card flipped" data-row="cos" data-col="90">
+                                        <div class="table-flip-card-inner">
+                                            <div class="table-flip-card-front">0</div>
+                                            <div class="table-flip-card-back">?</div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- Row Tan -->
+                            <tr>
+                                <td style="font-weight: bold; background: rgba(20, 30, 26, 0.9); color: #a5b4fc; text-align: center; border: 1px solid rgba(255,255,255,0.1); padding: 6px;">tan θ</td>
+                                <td class="table-card-cell" style="border: 1px solid rgba(255,255,255,0.1);">
+                                    <div class="table-flip-card flipped" data-row="tan" data-col="0">
+                                        <div class="table-flip-card-inner">
+                                            <div class="table-flip-card-front">0</div>
+                                            <div class="table-flip-card-back">?</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="table-card-cell" style="border: 1px solid rgba(255,255,255,0.1);">
+                                    <div class="table-flip-card flipped" data-row="tan" data-col="30">
+                                        <div class="table-flip-card-inner">
+                                            <div class="table-flip-card-front">
+                                                <span class="math"><span class="fraction"><span class="numerator">1</span><span class="denominator">3</span></span><span class="sqrt"><span class="sqrt-val">3</span></span></span>
+                                            </div>
+                                            <div class="table-flip-card-back">?</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="table-card-cell" style="border: 1px solid rgba(255,255,255,0.1);">
+                                    <div class="table-flip-card flipped" data-row="tan" data-col="45">
+                                        <div class="table-flip-card-inner">
+                                            <div class="table-flip-card-front">1</div>
+                                            <div class="table-flip-card-back">?</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="table-card-cell" style="border: 1px solid rgba(255,255,255,0.1);">
+                                    <div class="table-flip-card flipped" data-row="tan" data-col="60">
+                                        <div class="table-flip-card-inner">
+                                            <div class="table-flip-card-front">
+                                                <span class="math"><span class="sqrt"><span class="sqrt-val">3</span></span></span>
+                                            </div>
+                                            <div class="table-flip-card-back">?</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="table-card-cell" style="border: 1px solid rgba(255,255,255,0.1);">
+                                    <div class="table-flip-card flipped" data-row="tan" data-col="90">
+                                        <div class="table-flip-card-inner">
+                                            <div class="table-flip-card-front">∞</div>
+                                            <div class="table-flip-card-back">?</div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Start Action Button -->
+                <button id="btnStartMemory" onclick="startMemoryGamePlay()" class="btn-start" style="margin-top: 5px; padding: 10px 30px; font-size: 13px; border-radius: 8px; background: var(--amber); box-shadow: 0 4px 10px rgba(245, 158, 11, 0.3); font-weight: bold; width: auto;">
+                    Mulai Acak & Sembunyikan Kartu
+                </button>
+
+            </div>
+            <div class="materi-footer" style="margin-top: 12px;">
+                <button onclick="pindahSlide('slideLab')" class="materi-nav-btn secondary">&larr; Sebelumnya: Lab Maya</button>
+                <button onclick="pindahSlide('slideKuis')" class="materi-nav-btn">Berikutnya: Kuis &rarr;</button>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: KUIS 10 SOAL -->
+        <section id="slideKuis" class="slide">
+            <div class="kuis-layout">
+                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 6px;">
+                    <button onclick="pindahSlide('slideGame')" class="nav-btn" style="font-size: 10px;">&larr; Game Memory</button>
+                    <h2 style="font-size: 16px; color: var(--primary);">Evaluasi Akhir Kuis</h2>
+                    <span id="kuisProgressText" style="font-size: 12px; color: var(--text-secondary);">Soal 1 dari 10</span>
+                </div>
+                
+                <div class="kuis-card">
+                    <div id="kuisQuestionBox" class="kuis-question">Pertanyaan kuis akan dimuat di sini...</div>
+                    <div id="kuisOptionsBox" class="kuis-options"></div>
+                </div>
+
+                <div class="materi-footer" style="margin-top: 10px;">
+                    <button onclick="prevKuisSoal()" id="btnKuisPrev" class="materi-nav-btn secondary">Sebelumnya</button>
+                    <button onclick="nextKuisSoal()" id="btnKuisNext" class="materi-nav-btn">Selanjutnya</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: HASIL EVALUASI -->
+        <section id="slideHasil" class="slide">
+            <div class="landing-content">
+                <h2 id="txtSelamat" style="font-size: 28px; color: #818cf8; margin-bottom: 8px;">Luar Biasa!</h2>
+                <p id="studentInfoSummary" style="font-size: 13px; color: var(--text-secondary);"></p>
+                <div style="font-size: 50px; margin: 15px 0;">🏆</div>
+                <div id="finalScoreDisplay" style="margin-bottom: 15px;"></div>
+                <button class="btn-start" onclick="resetApp()">Belajar Lagi</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER (COPYRIGHT & KONTROL INTEGRASI SUARA) -->
+    <footer id="mainFooter">
+        <div class="footer-left">
+            <span>© 2026 MPI Trigonometri Sudut Istimewa</span>
+            <span style="opacity: 0.8;">Dibuat dengan bantuan Gemini AI</span>
+        </div>
+        <div class="footer-right">
+            <!-- Kontrol Volume Musik -->
+            <div class="volume-control">
+                <button id="btnMute" class="btn-icon-nav" style="color:#818cf8; display: flex; align-items: center;" title="Mute/Unmute">
+                    <svg id="muteIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                </button>
+                <input id="sliderVolume" type="range" min="0" max="100" value="40" class="volume-slider">
+            </div>
+            <!-- Tombol Keluar untuk Reset -->
+            <button class="btn-exit" onclick="resetApp()" title="Keluar dari MPI">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                Keluar
+            </button>
+        </div>
+    </footer>
+
+    <!-- MODAL INFO (Awalnya modalInfo lama, diperbarui datanya) -->
+    <div id="modalInfo" class="modal" onclick="this.style.display='none'">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <h3>Informasi Mata Pelajaran</h3>
+            <p style="font-size: 12.5px; margin: 15px 0; line-height: 1.6; text-align: left; color: var(--text-secondary);">
+                <b>Tingkat/Fase:</b> SMA/Fase E<br>
+                <b>Unit/Sub Unit:</b> Geometri/Trigonometri<br>
+                <b>Materi:</b> Perbandingan Trigonometri Sudut Istimewa di Kuadran 1
+            </p>
+            <button class="nav-btn" style="background: var(--primary); color: white; width: 100%; border: none;" onclick="toggleModal('modalInfo')">Tutup</button>
+        </div>
+    </div>
+
+    <!-- MODAL CLASS INFO (Modal i - Informasi kurikulum modular) -->
+    <div id="modalClassInfo" class="modal" onclick="this.style.display='none'">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <h3>Struktur Unit & Sub Unit</h3>
+            <div style="font-size: 12.5px; margin: 15px 0; line-height: 1.6; text-align: left; color: var(--text-secondary);">
+                <p><strong>Unit:</strong> Geometri</p>
+                <p><strong>Sub Unit:</strong> Trigonometri</p>
+                <p><strong>Materi Pokok:</strong> Perbandingan Trigonometri Sudut Istimewa di Kuadran 1</p>
+                <p style="margin-top: 10px; font-size: 11px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 8px; color: var(--text-secondary);">
+                    Media ini dirancang secara khusus untuk memfasilitasi eksplorasi mandiri dan interaktif rujukan sudut-sudut istimewa secara luring (offline) dan responsif.
+                </p>
+            </div>
+            <button class="nav-btn" style="background: var(--primary); color: white; width: 100%; border: none;" onclick="toggleModal('modalClassInfo')">Tutup</button>
+        </div>
+    </div>
+
+    <!-- MODAL DEV (Pengembang dengan Foto profil.png / profil.png) -->
+    <div id="modalDev" class="modal" onclick="this.style.display='none'">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div style="width: 90px; height: 90px; border-radius: 50%; margin: 0 auto 15px; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 2.5px solid var(--emerald); background: #1e293b; position: relative;">
+                <!-- Image with dynamic fallback onerror handling -->
+                <img src="aset/profil.png" alt="Ari Kusriani Iman, S.Pd" onerror="this.onerror=null; this.src='aset/profil.jpeg'; this.style.display='none'; document.getElementById('devFallbackSvg').style.display='block';" style="width: 100%; height: 100%; object-fit: cover;">
+                <svg id="devFallbackSvg" viewBox="0 0 24 24" fill="white" width="40" height="40" style="display: none;"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            </div>
+            <h4>Ari Kusriani Iman, S.Pd</h4>
+            <p style="font-size: 11.5px; margin-top: 5px; line-height: 1.4; color: var(--text-secondary);">Guru Matematika SMAN 1 Ngamprah</p>
+            <button class="nav-btn" style="margin-top: 15px; background: var(--primary); color: white; width: 100%; border: none;" onclick="toggleModal('modalDev')">Tutup</button>
+        </div>
+    </div>
+
+    <!-- MODAL ATRIBUSI (Modal A) -->
+    <div id="modalAtribusi" class="modal" onclick="this.style.display='none'">
+        <div class="modal-content" onclick="event.stopPropagation()" style="max-width: 500px; text-align: left;">
+            <h3>Daftar Atribusi Media</h3>
+            <div style="font-size: 11.5px; line-height: 1.55; color: var(--text-secondary); max-height: 250px; overflow-y: auto; padding-right: 8px;" class="custom-scroll">
+                <p style="margin-bottom: 8px;"><strong>Gambar Segitiga Siku-siku:</strong> <em>TrigonometryTriangle.svg</em> oleh TheOtherJesse, Domain Publik, via Wikimedia Commons.</p>
+                <p style="margin-bottom: 8px;"><strong>Lingkaran Satuan dengan Sudut 0°:</strong> <em>Right triangle empty.svg</em> oleh Lfahlberg, CC BY-SA 3.0, via Wikimedia Commons.</p>
+                <p style="margin-bottom: 8px;"><strong>Lingkaran Satuan dengan Sudut 90°:</strong> <em>Right triangle 90.svg</em> oleh Lfahlberg, CC BY-SA 3.0, via Wikimedia Commons.</p>
+                <p style="margin-bottom: 8px;"><strong>Gambar Segitiga Sama Kaki:</strong> <em>30-60-90.svg</em> oleh Chris-martin, Domain Publik, via Wikimedia Commons.</p>
+                <p style="margin-bottom: 8px;"><strong>Gambar Persegi:</strong> <em>Kwadrat z przekątną.png</em> oleh Bakterix, Domain Publik, via Wikimedia Commons.</p>
+                <p style="margin-bottom: 8px;"><strong>Video Pembelajaran:</strong> Koleksi Pribadi Ari Kusriani Iman.</p>
+                <p style="margin-bottom: 8px;"><strong>Gambar Latar:</strong> Dibuat dengan bantuan Gemini AI.</p>
+                <p style="margin-bottom: 8px;"><strong>Musik Latar:</strong> <em>Dibuat dengan bantuan Gemini AI.</p>
+                <p><strong>Pengembangan MPI:</strong> Dikembangkan dengan bantuan Gemini AI.</p>
+            </div>
+            <button class="nav-btn" style="background: var(--primary); color: white; width: 100%; border: none; margin-top: 15px;" onclick="toggleModal('modalAtribusi')">Tutup</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let currentUser = { nama: "", kelas: "" };
+    let currentMateriPage = 1;
+    const totalMateriPages = 4;
+
+    // === SOAL KUIS 10 SOAL (GABUNGAN PG 5 OPSI & BS) ===
+    const kuisQuestions = [
+        { id: 1, type: "PG", q: "Berapakah nilai perbandingan dari sin 30°?", options: ["0", "1/2", "1/2 √2", "1/2 √3", "1"], ans: "1/2" },
+        { id: 2, type: "PG", q: "Manakah nilai yang setara dengan cos 60°?", options: ["sin 0°", "sin 30°", "sin 45°", "sin 60°", "sin 90°"], ans: "sin 30°" },
+        { id: 3, type: "PG", q: "Hasil kali dari sin 45° x cos 45° adalah...", options: ["1/4", "1/2", "1/2 √2", "1/2 √3", "1"], ans: "1/2" },
+        { id: 4, type: "PG", q: "Jika tan θ = √3 pada kuadran I, maka sudut θ bernilai...", options: ["0°", "30°", "45°", "60°", "90°"], ans: "60°" },
+        { id: 5, type: "PG", q: "Nilai dari cos 0° + sin 90° adalah...", options: ["0", "1", "√2", "2", "Tak Terdefinisi"], ans: "2" },
+        { id: 6, type: "BS", q: "Pernyataan: Nilai dari tan 90° adalah tak terdefinisi.", options: ["BENAR", "SALAH"], ans: "BENAR" },
+        { id: 7, type: "BS", q: "Pernyataan: Nilai sin θ selalu mengecil saat sudut mendekati 90°.", options: ["BENAR", "SALAH"], ans: "SALAH" },
+        { id: 8, type: "BS", q: "Pernyataan: Nilai cos 30° sama dengan 1/2 √3.", options: ["BENAR", "SALAH"], ans: "BENAR" },
+        { id: 9, type: "BS", q: "Pernyataan: Nilai dari sin 45° lebih besar daripada cos 45°.", options: ["BENAR", "SALAH"], ans: "SALAH" },
+        { id: 10, type: "BS", q: "Pernyataan: Nilai dari tan 45° adalah 1.", options: ["BENAR", "SALAH"], ans: "BENAR" }
+    ];
+
+    let currentKuisIndex = 0;
+    let kuisUserAnswers = Array(10).fill(null);
+
+    // === UNIT AUDIO MANAGER (OFFLINE SINTESIS UNTUK SFX & PEMUTAR AUDIO UNTUK BGM) ===
+    class SoundManager {
+        constructor() {
+            this.ctx = null;
+            this.isMuted = false;
+            this.volume = 0.4;
+            // Membaca musik latar MP3 dengan fallback nama file panjang maupun music.mp3
+            this.bgm = new Audio('aset/Rafael Krux - Inspiring Advertising - Upbeat Summer Corporate (cc-by) (filmmusic).mp3');
+            this.bgm.onerror = () => {
+                this.bgm.src = 'aset/music.mp3';
+            };
+            this.bgm.loop = true;
+            this.bgm.volume = this.volume;
+        }
+
+        initCtx() {
+            if (!this.ctx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                this.ctx = new AudioContext();
+            }
+        }
+
+        playBGM() {
+            if (this.isMuted) return;
+            this.bgm.play().catch(e => console.log("BGM autoplay dicegah oleh peramban:", e));
+        }
+
+        stopBGM() {
+            this.bgm.pause();
+        }
+
+        setVolume(val) {
+            this.volume = val;
+            this.bgm.volume = val;
+        }
+
+        toggleMute() {
+            this.isMuted = !this.isMuted;
+            if (this.isMuted) {
+                this.bgm.pause();
+            } else {
+                this.bgm.play().catch(e => console.log(e));
+            }
+            return this.isMuted;
+        }
+
+        // Sintesis Efek Klik Tombol langsung dari Kode (Web Audio API)
+        playClick() {
+            this.initCtx();
+            if (this.isMuted) return;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(450, this.ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(150, this.ctx.currentTime + 0.08);
+            gain.gain.setValueAtTime(0.15 * this.volume, this.ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.08);
+            osc.start();
+            osc.stop(this.ctx.currentTime + 0.08);
+        }
+
+        // Sintesis Efek Jawaban Benar langsung dari Kode
+        playCorrect() {
+            this.initCtx();
+            if (this.isMuted) return;
+            const now = this.ctx.currentTime;
+            [523.25, 659.25, 783.99].forEach((freq, i) => {
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, now + i * 0.08);
+                gain.gain.setValueAtTime(0.12 * this.volume, now + i * 0.08);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.08 + 0.18);
+                osc.start(now + i * 0.08);
+                osc.stop(now + i * 0.08 + 0.2);
+            });
+        }
+
+        // Sintesis Efek Jawaban Salah langsung dari Kode
+        playWrong() {
+            this.initCtx();
+            if (this.isMuted) return;
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(130, now);
+            osc.frequency.linearRampToValueAtTime(75, now + 0.25);
+            gain.gain.setValueAtTime(0.15 * this.volume, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+            osc.start();
+            osc.stop(now + 0.3);
+        }
+
+        // Sintesis Melodi Fanfare langsung dari Kode
+        playFanfare() {
+            this.initCtx();
+            if (this.isMuted) return;
+            const now = this.ctx.currentTime;
+            [261.63, 329.63, 392.00, 523.25, 659.25, 1046.50].forEach((freq, i) => {
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now + i * 0.08);
+                gain.gain.setValueAtTime(0.12 * this.volume, now + i * 0.08);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.08 + 0.3);
+                osc.start(now + i * 0.08);
+                osc.stop(now + i * 0.08 + 0.4);
+            });
+        }
+    }
+
+    const sound = new SoundManager();
+
+    // === PERSIAPAN INTERAKSI AWAL ===
+    function initAppStart() {
+        sound.initCtx();
+        sound.playClick();
+        pindahSlide('slideIdentitas');
+    }
+
+    // === SISTEM NAVIGASI SLIDE UTAMA ===
+    function pindahSlide(slideId) {
+        sound.playClick();
+        
+        // Atur visibilitas bar menu di atas & footer bawah berdasarkan slide aktif
+        const header = document.getElementById("mainHeader");
+        const footer = document.getElementById("mainFooter");
+        
+        if (slideId === 'slideAwal' || slideId === 'slideIdentitas') {
+            header.style.display = "none";
+            footer.style.display = "none";
+        } else {
+            header.style.display = "flex";
+            footer.style.display = "flex";
+        }
+
+        // Ganti active slide
+        document.querySelectorAll(".slide").forEach(s => s.classList.remove("active"));
+        
+        let slideElementId = slideId;
+        if (slideId === 'slideMateri') {
+            slideElementId = 'slideMateri';
+            showMateriPage(currentMateriPage);
+        }
+
+        const targetSlide = document.getElementById(slideElementId);
+        if (targetSlide) targetSlide.classList.add("active");
+
+        // Atur active navigasi btn di menu atas
+        document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
+        
+        let navBtnId = "";
+        if (slideId === 'slideBeranda') navBtnId = "nav-btn-beranda";
+        else if (slideId === 'slideMateri') navBtnId = "nav-btn-materi";
+        else if (slideId === 'slideVideo') navBtnId = "nav-btn-video";
+        else if (slideId === 'slideLab') navBtnId = "nav-btn-lab";
+        else if (slideId === 'slideGame') navBtnId = "nav-btn-game";
+        else if (slideId === 'slideKuis') navBtnId = "nav-btn-kuis";
+
+        const activeNavBtn = document.getElementById(navBtnId);
+        if (activeNavBtn) activeNavBtn.classList.add("active");
+
+        // Pause video player jika keluar dari halaman video
+        const video = document.getElementById("vidPlayer");
+        if (slideId === 'slideVideo') {
+            video.play().catch(e => console.log("Autoplay prevented"));
+        } else {
+            video.pause();
+        }
+
+        // Inisialisasi game / kuis
+        if (slideId === 'slideGame') {
+            initMemoryGame();
+        } else if (slideId === 'slideKuis') {
+            renderKuisSoal();
+        }
+    }
+
+    // === SISTEM PAGINASI INTERNAL MATERI ===
+    function showMateriPage(pageNumber) {
+        currentMateriPage = pageNumber;
+        
+        document.querySelectorAll(".materi-page-container").forEach(el => el.classList.remove("active"));
+        
+        let targetPageId = `materiPage${pageNumber}`;
+        const targetPage = document.getElementById(targetPageId);
+        if (targetPage) targetPage.classList.add("active");
+
+        document.getElementById("materiPageIndicator").textContent = `Halaman ${pageNumber} dari ${totalMateriPages}`;
+
+        // Sembunyikan/Tampilkan kontrol berdasarkan index halaman
+        const btnPrev = document.getElementById("btnMateriPrev");
+        const btnNext = document.getElementById("btnMateriNext");
+
+        if (pageNumber === 1) {
+            btnPrev.style.visibility = "hidden";
+        } else {
+            btnPrev.style.visibility = "visible";
+        }
+
+        if (pageNumber === totalMateriPages) {
+            btnNext.textContent = "Masuk Video";
+        } else {
+            btnNext.textContent = "Berikutnya";
+        }
+    }
+
+    // Simpan Identitas Siswa
+    function simpanIdentitas() {
+        const nama = document.getElementById("inputNama").value.trim();
+        const kelas = document.getElementById("inputKelas").value.trim();
+
+        if (nama === "" || kelas === "") {
+            alert("Harap lengkapi nama dan kelas terlebih dahulu!");
+            return;
+        }
+
+        currentUser.nama = nama;
+        currentUser.kelas = kelas;
+        
+        // Memutar musik latar MP3 dari folder music setelah identitas terisi
+        sound.playBGM();
+        pindahSlide('slideBeranda');
+    }
+
+    // Kontrol Volume & Mute
+    document.getElementById("sliderVolume").addEventListener("input", (e) => {
+        sound.setVolume(e.target.value / 100);
+    });
+
+    document.getElementById("btnMute").addEventListener("click", () => {
+        const isMuted = sound.toggleMute();
+        const muteIcon = document.getElementById("muteIcon");
+        if (isMuted) {
+            muteIcon.innerHTML = `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>`;
+            muteIcon.style.color = "var(--rose)";
+        } else {
+            muteIcon.innerHTML = `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>`;
+            muteIcon.style.color = "#818cf8";
+        }
+    });
+
+    function nextMateriPage() {
+        sound.playClick();
+        if (currentMateriPage < totalMateriPages) {
+            showMateriPage(currentMateriPage + 1);
+        } else {
+            pindahSlide('slideVideo');
+        }
+    }
+
+    function prevMateriPage() {
+        sound.playClick();
+        if (currentMateriPage > 1) {
+            showMateriPage(currentMateriPage - 1);
+        }
+    }
+
+    // Lab Maya
+    const anglesData = {
+        0: { sin: "0", cos: "1", tan: "0", rad: 0 },
+        30: { sin: "1/2", cos: "1/2 √3", tan: "1/3 √3", rad: Math.PI / 6 },
+        45: { sin: "1/2 √2", cos: "1/2 √2", tan: "1", rad: Math.PI / 4 },
+        60: { sin: "1/2 √3", cos: "1/2", tan: "√3", rad: Math.PI / 3 },
+        90: { sin: "1", cos: "0", tan: "∞ (Tidak Terdefinisi)", rad: Math.PI / 2 }
+    };
+
+    function updateLab(derajat) {
+        sound.playClick();
+        const data = anglesData[derajat];
+
+        const radius = 80;
+        const x = 100 + radius * Math.cos(data.rad);
+        const y = 100 - radius * Math.sin(data.rad);
+
+        document.getElementById("movingPoint").setAttribute("cx", x);
+        document.getElementById("movingPoint").setAttribute("cy", y);
+
+        document.getElementById("radiusLine").setAttribute("x2", x);
+        document.getElementById("radiusLine").setAttribute("y2", y);
+
+        document.getElementById("labResult").innerHTML = `
+            <b>Sudut θ:</b> ${derajat}° <br>
+            <b>Sin θ (Proyeksi Y):</b> ${data.sin} <br>
+            <b>Cos θ (Proyeksi X):</b> ${data.cos} <br>
+            <b>Tan θ:</b> ${data.tan}
+        `;
+    }
+
+    // ==========================================
+    // GAME MEMORY TABEL (100% DI DALAM SEL TABEL)
+    // ==========================================
+    let matchedPairsCount = 0;
+    let lockGrid = true;
+    let gameTargets = [];
+    let currentTargetIndex = 0;
+
+    // Kumpulan posisi target tebakan (15 sel nilai)
+    const baseGamePositions = [
+        { row: "sin", col: "0", name: "sin 0°" },
+        { row: "sin", col: "30", name: "sin 30°" },
+        { row: "sin", col: "45", name: "sin 45°" },
+        { row: "sin", col: "60", name: "sin 60°" },
+        { row: "sin", col: "90", name: "sin 90°" },
+        { row: "cos", col: "0", name: "cos 0°" },
+        { row: "cos", col: "30", name: "cos 30°" },
+        { row: "cos", col: "45", name: "cos 45°" },
+        { row: "cos", col: "60", name: "cos 60°" },
+        { row: "cos", col: "90", name: "cos 90°" },
+        { row: "tan", col: "0", name: "tan 0°" },
+        { row: "tan", col: "30", name: "tan 30°" },
+        { row: "tan", col: "45", name: "tan 45°" },
+        { row: "tan", col: "60", name: "tan 60°" },
+        { row: "tan", col: "90", name: "tan 90°" }
+    ];
+
+    function initMemoryGame() {
+        matchedPairsCount = 0;
+        lockGrid = true; // Mengunci agar kartu tidak bisa ditebak saat mode belajar (terbuka)
+        currentTargetIndex = 0;
+        gameTargets = [];
+
+        // Ambil seluruh elemen kartu dalam tabel
+        const cards = document.querySelectorAll(".table-flip-card");
+        cards.forEach(card => {
+            card.classList.add("flipped"); // Tampilkan semua nilai
+            card.classList.remove("matched", "wrong-flash");
+        });
+
+        // Setel ulang teks panduan dan tombol
+        document.getElementById("gamePromptText").innerHTML = `
+            Pelajari dan hafalkan posisi nilai trigonometri pada tabel di bawah ini. <br>
+            Jika sudah siap, klik tombol <b>"Mulai Acak & Sembunyikan Kartu"</b> untuk mulai menguji ingatanmu!
+        `;
+        
+        const btn = document.getElementById("btnStartMemory");
+        btn.textContent = "Mulai Acak & Sembunyikan Kartu";
+        btn.style.background = "var(--amber)";
+        btn.setAttribute("onclick", "startMemoryGamePlay()");
+
+        // Tambah event listener sekali saja ke kartu-kartu
+        cards.forEach(card => {
+            if (!card.dataset.listenerAdded) {
+                card.addEventListener("click", () => handleTableCardClick(card));
+                card.dataset.listenerAdded = "true";
+            }
+        });
+    }
+
+    function startMemoryGamePlay() {
+        sound.playClick();
+        
+        // Sembunyikan seluruh nilai kartu dengan membalikkan posisinya
+        const cards = document.querySelectorAll(".table-flip-card");
+        cards.forEach(card => {
+            card.classList.remove("flipped");
+        });
+
+        // Acak urutan target tebakan (Fischer-Yates)
+        gameTargets = [...baseGamePositions].sort(() => Math.random() - 0.5);
+        currentTargetIndex = 0;
+        lockGrid = false; // Buka kunci permainan
+
+        // Perbarui teks instruksi target tebakan pertama
+        updateGamePromptTarget();
+
+        // Ganti fungsionalitas tombol menjadi acak ulang/buka kembali
+        const btn = document.getElementById("btnStartMemory");
+        btn.textContent = "Tampilkan & Acak Ulang";
+        btn.style.background = "#334155";
+        btn.setAttribute("onclick", "initMemoryGame()");
+    }
+
+    function updateGamePromptTarget() {
+        if (currentTargetIndex < gameTargets.length) {
+            const target = gameTargets[currentTargetIndex];
+            document.getElementById("gamePromptText").innerHTML = `
+                Target Tebakan ke-${currentTargetIndex + 1}/15: <br>
+                Temukan posisi sel untuk nilai <strong style="font-size: 15px; color: #f59e0b; text-decoration: underline;">${target.name}</strong> !
+            `;
+        }
+    }
+
+    function handleTableCardClick(card) {
+        if (lockGrid) return;
+        if (card.classList.contains("flipped") || card.classList.contains("matched")) return;
+
+        const clickedRow = card.dataset.row;
+        const clickedCol = card.dataset.col;
+        const currentTarget = gameTargets[currentTargetIndex];
+
+        // Jika tebakan benar
+        if (clickedRow === currentTarget.row && clickedCol === currentTarget.col) {
+            sound.playCorrect();
+            card.classList.add("flipped", "matched");
+            currentTargetIndex++;
+
+            // Jika semua target berhasil ditebak
+            if (currentTargetIndex >= gameTargets.length) {
+                sound.playFanfare();
+                document.getElementById("gamePromptText").innerHTML = `
+                    <span style="color: var(--emerald); font-size: 14px; font-weight: bold;">
+                        Selamat! Anda berhasil melengkapi seluruh tabel sudut istimewa dengan sempurna! 🎉
+                    </span>
+                `;
+                lockGrid = true;
+                setTimeout(() => {
+                    pindahSlide('slideKuis');
+                }, 2200);
+            } else {
+                updateGamePromptTarget();
+            }
+        } else {
+            // Jika tebakan salah
+            sound.playWrong();
+            
+            // Tampilkan nilai sel yang salah tersebut untuk membantu ingatan visual siswa
+            card.classList.add("flipped", "wrong-flash");
+            lockGrid = true; // Kunci sementara input selama visualisasi salah
+
+            setTimeout(() => {
+                card.classList.remove("flipped", "wrong-flash");
+                lockGrid = false; // Buka kembali kunci input
+            }, 1200);
+        }
+    }
+
+    // === SISTEM KUIS 10 SOAL ===
+    function renderKuisSoal() {
+        const data = kuisQuestions[currentKuisIndex];
+        document.getElementById("kuisProgressText").textContent = `Soal ${currentKuisIndex + 1} dari 10`;
+        document.getElementById("kuisQuestionBox").textContent = `${currentKuisIndex + 1}. ${data.q}`;
+
+        const optionsBox = document.getElementById("kuisOptionsBox");
+        optionsBox.innerHTML = "";
+
+        data.options.forEach(opt => {
+            const btn = document.createElement("button");
+            btn.className = "option-btn";
+            if (kuisUserAnswers[currentKuisIndex] === opt) {
+                btn.classList.add("selected");
+            }
+            btn.textContent = opt;
+            btn.onclick = () => pilihKuisOpsi(opt);
+            optionsBox.appendChild(btn);
+        });
+
+        const btnPrev = document.getElementById("btnKuisPrev");
+        const btnNext = document.getElementById("btnKuisNext");
+
+        if (currentKuisIndex === 0) {
+            btnPrev.style.visibility = "hidden";
+        } else {
+            btnPrev.style.visibility = "visible";
+        }
+
+        if (currentKuisIndex === 9) {
+            btnNext.textContent = "Selesai & Kumpulkan";
+        } else {
+            btnNext.textContent = "Berikutnya";
+        }
+    }
+
+    function pilihKuisOpsi(opsi) {
+        sound.playClick();
+        kuisUserAnswers[currentKuisIndex] = opsi;
+        renderKuisSoal();
+    }
+
+    // Mulai inisialisasi volume slider pas halaman load
+    window.addEventListener("DOMContentLoaded", () => {
+        const slider = document.getElementById("sliderVolume");
+        if(slider) {
+            sound.setVolume(slider.value / 100);
+        }
+    });
+
+    function nextKuisSoal() {
+        sound.playClick();
+        if (kuisUserAnswers[currentKuisIndex] === null) {
+            alert("Silakan pilih salah satu jawaban terlebih dahulu!");
+            return;
+        }
+
+        if (currentKuisIndex < 9) {
+            currentKuisIndex++;
+            renderKuisSoal();
+        } else {
+            hitungHasilKuis();
+        }
+    }
+
+    function prevKuisSoal() {
+        sound.playClick();
+        if (currentKuisIndex > 0) {
+            currentKuisIndex--;
+            renderKuisSoal();
+        }
+    }
+
+    function hitungHasilKuis() {
+        let correctCount = 0;
+        kuisQuestions.forEach((q, idx) => {
+            if (kuisUserAnswers[idx] === q.ans) {
+                correctCount++;
+            }
+        });
+
+        const finalScore = correctCount * 10;
+
+        document.getElementById("txtSelamat").textContent = `Kerja Bagus, ${currentUser.nama}!`;
+        document.getElementById("studentInfoSummary").innerHTML = `
+            <b>Siswa:</b> ${currentUser.nama} <br>
+            <b>Kelas:</b> ${currentUser.kelas}
+        `;
+        document.getElementById("finalScoreDisplay").innerHTML = `
+            <div style="background: rgba(16, 185, 129, 0.1); border: 2.5px solid var(--emerald); padding: 20px; border-radius: 16px; margin: 15px auto; max-width: 320px;">
+                <span style="font-size: 11px; color: var(--text-secondary); display: block; font-weight: bold; letter-spacing: 0.5px;">NILAI KUIS AKHIR</span>
+                <strong style="font-size: 40px; color: var(--emerald);">${finalScore} / 100</strong>
+                <div style="font-size: 12px; color: var(--text-secondary); margin-top: 8px;">Benar: ${correctCount} | Salah: ${10 - correctCount}</div>
+            </div>
+        `;
+
+        sound.playFanfare();
+        pindahSlide('slideHasil');
+    }
+
+    // Toggle Modal
+    function toggleModal(modalId) {
+        sound.playClick();
+        const modal = document.getElementById(modalId);
+        if (modal.style.display === "flex") {
+            modal.style.display = "none";
+        } else {
+            modal.style.display = "flex";
+        }
+    }
+
+    // Reset App
+    function resetApp() {
+        sound.stopBGM();
+        currentUser = { nama: "", kelas: "" };
+        currentMateriPage = 1;
+        currentKuisIndex = 0;
+        kuisUserAnswers = Array(10).fill(null);
+        document.getElementById("inputNama").value = "";
+        document.getElementById("inputKelas").value = "";
+        pindahSlide('slideAwal');
+    }
+</script>
+</body>
+</html>
